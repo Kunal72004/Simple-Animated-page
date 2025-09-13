@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+#main {
+    height: 100%;
+    width: 100%;
+    /* background-color: red; */
+    display: flex;
+    overflow: hidden;
+}
+
+#left {
+    height: 100%;
+    width: 50%;
+    /* background-color: blue; */
+    position: relative;
+    overflow: hidden;
+}
+
+#left #nav {
+    width: 100%;
+    height: 100px;
+    /* background-color: red; */
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 999;
+    opacity: 0;
+    animation-name: downmove;
+    animation-duration: 2s;
+    animation-delay: 2s;
+    animation-fill-mode: forwards;
+}
+
+#nav h1 {
+    font-size: 25px;
+    font-family: '0gg';
+    font-weight: 600;
+    color: white;
+}
+
+#nav i {
+    font-size: 25px;
+    font-weight: 600;
+    color: white;
+}
+
+#left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation-name: rotate;
+    animation-duration: 2s;
+    animation-delay: 1s;
+    z-index: 99;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+#overlay {
+    width: 100%;
+    height: 100%;
+    background-color: rgb(16, 8, 8);
+    animation-name: move;
+    animation-duration: 1s;
+    animation-delay: .5s;
+    z-index: 9;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    position: absolute;
+    animation-direction: normal;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+#left>h1 {
+    font-size: 70px;
+    color: white;
+    position: absolute;
+    bottom: 3%;
+    right: 3%;
+    width: 70%;
+    text-align: right;
+    display: nowrap;
+    font-family: voyage;
+    animation-name: upmove;
+    animation-duration: 2s;
+    animation-delay: 2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+#right {
+    height: 100%;
+    width: 50%;
+    /* background-color: yellow; */
+    position: relative;
+   
+}
+
+#right #img1 {
+    width: 200px;
+    height: 170px;
+    position: absolute;
+    object-fit: cover;
+    object-position: center;
+    left: 40%;
+    transform: translate(-50%, 0);
+    opacity: 0;
+    animation-name: downmove;
+    animation-duration: 2s;
+    animation-delay: 2s;
+    animation-fill-mode: forwards;
+}
+
+#right #img2 {
+    width: 200px;
+    height: 250px;
+    position: absolute;
+    object-fit: cover;
+    object-position: center;
+    left: 7%;
+    top: 50%;
+    transform: translate(0, -50%);
+    animation-name: img2;
+    animation-duration: 2s;
+    animation-delay: 2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    position: absolute;
+    
+}
+
+#right #img3 {
+    width: 200px;
+    height: 170px;
+    position: absolute;
+    object-fit: cover;
+    object-position: center;
+    right: 20%;
+    bottom: 0%;
+    transform: translate(-50%, 0);
+    animation-name: upmove;
+    animation-duration: 2s;
+    animation-delay: 2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+
+}
+
+#right>h1 {
+    font-size: 50px;
+    font-family: voyage;
+    position: absolute;
+    rotate: -90deg;
+    right: -15%;
+    top: 30%;
+    animation-name: h1;
+    animation-duration: 2.5s;
+    animation-delay: 2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-in;
+}
+
+
+@keyframes move {
+    0% {
+        left: 100%;
+        opacity: 1;
+    }
+
+    100% {
+        left: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(30deg) scale(1.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes upmove {
+    0% {
+        transform: translatey(100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translatey(0);
+        opacity: 1;
+    }
+}
+
+@keyframes downmove {
+    0% {
+        transform: translatey(-100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translatey(0);
+        opacity: 1;
+    }
+}
+@keyframes img2{
+    0%{
+        left: 100%;
+        opacity: 0;
+    }
+    100%{
+        left: 7%;
+        opacity: 1;
+    }
+}
+@keyframes h1{
+    0%{
+        left: -100%;
+        opacity: 0;
+    }
+    100%{
+        right: -15%;
+        opacity: 1;
+    }
+}
